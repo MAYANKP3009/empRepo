@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+{%extends "testApp/base.html"%}
+<body>
+     {% block child_block %}
+     <br><br>
+     <h2>EMPLOYEE RECORDS..</h2>
+     <div class="conatiner" align="center">
+       <div class="jumbotron">
+        {% if emp_list %}
+          <table class="table table-bordered">
+              <thead>
+                <th>Employee Code</th>
+                <th>Employee Name</th>
+                <th>Company</th>
+                <th>Employee Designation</th>
+                <th>Employee Salary</th>
+                <th>Phone Number</th>
+                <th>Employee Email</th>
+                <th>Employee Address</th>
+                <th>Actions</th>
+              </thead>
+           {% for emp in emp_list %}
+                <tr>
+                    <td>{{emp.empID}}</td>
+                    <td>{{emp.ename}}</td>
+                    <td>{{emp.company}}</td>
+                    <td>{{emp.post}}</td>
+                    <td>{{emp.esal}}</td>
+                    <td>{{emp.phone_number}}</td>
+                    <td>{{emp.email}}</td>
+                    <td>{{emp.address}}</td>
+                    <td><a class="btn btn-primary" href="/update/{{emp.id}}">UPDATE</a>&nbsp;<a  class="btn btn-danger" href="/del/{{emp.id}}" onclick="return confirm('Are You Sure to Delete this Record?');">DELETE</a> </td>
+                </tr>
+                {%endfor%}
+          </table><br><br>
+        {% endif %}
+
+       </div>
+         <a class="btn btn-lg btn-success" href="/insert">Insert Employee Details</a>
+     </div>
+     {%endblock%}
+</body>
+</html>
